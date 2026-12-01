@@ -12,13 +12,15 @@
 
 v1 范围: 单进程、Python venv、一次请求出一个结果的 notebook。不支持持续会话、纯原生程序、常驻服务。
 
-## 构建创建器
+## 安装创建器
 
-```powershell
-src\tools\local-ov-skill-creator\build.ps1
-```
+对 agent 说:
 
-生成 `release\skill-local-ov-skill-creator-<版本>-<时间戳>.zip`, 内含共享脚本快照, 脱离本仓库也能用。把这个 zip 装进你的 agent 即可。
+>安装 skill: https://github.com/makejiang/skill-local-ov-skill-creator
+
+**agent 应该做的事情**:
+1. 下载 https://github.com/makejiang/skill-local-ov-skill-creator/archive/refs/heads/main.zip
+2. 把 main.zip 安装/注册到当前智能体(agent)的技能(skill)中。
 
 ## 使用示例
 
@@ -57,6 +59,3 @@ agent 会依次做这些事:
 | `src\examples\local-openvoice\` | 完整示例: spec、`engine.py`、`convert_model.py` |
 | `src\scripts\` | `new-skill`、`vendor-source`、`validate-skill`、`package-skill` |
 | `src\templates\` | 产物的 SKILL.md、`client.py`、`engine.py` 等模板 |
-
-
-
