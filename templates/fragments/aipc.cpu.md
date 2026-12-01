@@ -1,0 +1,2 @@
+  - `is_aipc` 为 `false`, 且 `cpu` 为 `"intel"`, 且 `os` 为 `"windows"`: 先在对话中告知用户: "**本机不是 Intel AI PC, 将仅使用 CPU 在本地运行, 速度可能较慢。**" 然后继续执行下面的本地流程, 运行时用 CPU 设备@@CPU_DEVICE_HINT@@。
+  - 其它任何组合(包括 `os` 不是 `windows`、`cpu` 不是 `intel`): 告知用户: "此技能不支持当前平台, 仅支持 Intel 平台"，并停止执行此技能。

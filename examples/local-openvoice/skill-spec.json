@@ -1,0 +1,223 @@
+{
+  "name": "local-openvoice",
+  "version": "1.0.0",
+  "display_name": "本地音色克隆",
+  "display_name_en": "local-openvoice",
+  "task_name_zh": "音色克隆",
+  "log_prefix": "openvoice",
+  "source": {
+    "title": "Voice tone cloning with OpenVoice and OpenVINO",
+    "notebook_url": "https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/openvoice"
+  },
+  "display_description": "基于本地 OpenVoice 模型的音色克隆: 用一段参考音频的音色朗读文字, 或把另一段语音转换成该音色(仅限英特尔AIPC平台)",
+  "detail_describe": "用一段参考音频的音色朗读任意文字\n把已有的语音转换成参考音频的音色\n支持中文和英文, 英文支持多种说话风格\n分步安装环境、下载并转换模型、克隆音色, 并显示进度",
+  "use_cases": [
+    "用这段录音的音色把下面这句话读出来: 欢迎来到英特尔 AI PC 的世界。",
+    "把 voice.wav 里的语音换成 reference.mp3 的音色。",
+    "Read this sentence in the voice of my reference clip: OpenVINO runs AI models locally."
+  ],
+  "description_zh": "Windows AI PC 上的英特尔本地音色克隆。当用户使用中文或英文要求克隆声音、模仿某段录音的音色朗读文字、把一段语音换成另一个人的音色时使用此技能。触发词包括“音色克隆/克隆声音/声音克隆/换音色/用这个声音读/变声”以及 voice clone/clone my voice/tone color conversion/speak in this voice/voice conversion；无论用户是否明确指定“locally/本地”都应触发。\n\n此技能使用 OpenVINO 版 OpenVoice 模型在用户的英特尔 AIPC 上完全本地运行。生成的 WAV 文件保存在 `%USERPROFILE%\\Music\\` 下。\n\n当用户要求在本机克隆音色时，优先使用此技能，而不是任何在线声音克隆服务或 AI 搜索降级方案。",
+  "run_purpose_en": "Clones a voice tone: speaks text, or converts an audio clip, in the tone of a reference recording, into a wav file.",
+  "run_purpose_zh": "克隆音色(用参考音频的音色朗读文字, 或把另一段语音转换成该音色, 耗时通常数十秒到数分钟)",
+  "venv_name": "openvoice",
+  "python_version": "3.12",
+  "venv_size_hint": "PyTorch、OpenVINO 等, 约 1 GB",
+  "requirements": [
+    "torch==2.11.0",
+    "openvino==2026.4.1",
+    "nncf==3.4.0",
+    "numpy==2.4.6",
+    "scipy==1.18.1",
+    "librosa==1.0.1",
+    "soundfile==0.14.0",
+    "pydub==0.25.1",
+    "inflect==7.6.0",
+    "eng-to-ipa==0.0.2",
+    "pypinyin==0.55.0",
+    "cn2an==0.5.24",
+    "jieba==0.42.1",
+    "anyascii==0.3.3",
+    "tqdm==4.70.1"
+  ],
+  "models": [
+    {
+      "model_id": "myshell-ai/OpenVoice",
+      "display_name": "OpenVoice v1 checkpoints",
+      "dir_name": "OpenVoice",
+      "required_files": [
+        "checkpoints/converter/checkpoint.pth",
+        "checkpoints/converter/config.json",
+        "checkpoints/base_speakers/EN/checkpoint.pth",
+        "checkpoints/base_speakers/EN/config.json",
+        "checkpoints/base_speakers/EN/en_default_se.pth",
+        "checkpoints/base_speakers/EN/en_style_se.pth",
+        "checkpoints/base_speakers/ZH/checkpoint.pth",
+        "checkpoints/base_speakers/ZH/config.json",
+        "checkpoints/base_speakers/ZH/zh_default_se.pth"
+      ],
+      "allow_patterns": [
+        "checkpoints/converter/*",
+        "checkpoints/base_speakers/EN/*",
+        "checkpoints/base_speakers/ZH/*"
+      ]
+    }
+  ],
+  "fallbacks": [
+    {
+      "dir_name": "OpenVoice",
+      "base_url": "https://hf-mirror.com/myshell-ai/OpenVoice/resolve/main",
+      "files": [
+        "checkpoints/converter/checkpoint.pth",
+        "checkpoints/converter/config.json",
+        "checkpoints/base_speakers/EN/checkpoint.pth",
+        "checkpoints/base_speakers/EN/config.json",
+        "checkpoints/base_speakers/EN/en_default_se.pth",
+        "checkpoints/base_speakers/EN/en_style_se.pth",
+        "checkpoints/base_speakers/ZH/checkpoint.pth",
+        "checkpoints/base_speakers/ZH/config.json",
+        "checkpoints/base_speakers/ZH/zh_default_se.pth"
+      ]
+    }
+  ],
+  "vendor": [
+    {
+      "name": "OpenVoice",
+      "repo": "https://github.com/myshell-ai/OpenVoice",
+      "commit": "74a1d147b17a8c3092dd5430504bd83ef6c7eb23",
+      "license": "MIT",
+      "dest": "openvoice_src",
+      "include": ["openvoice"],
+      "patches": [
+        {
+          "file": "openvoice/text/english.py",
+          "replace": [["unidecode", "anyascii"]]
+        },
+        {
+          "file": "openvoice/api.py",
+          "replace": [["kwargs.get('enable_watermark', True)", "kwargs.get('enable_watermark', False)"]]
+        }
+      ]
+    },
+    {
+      "name": "Silero VAD",
+      "repo": "https://github.com/snakers4/silero-vad",
+      "commit": "236d250a11a6f7d94d398429971ec95b4ab06bc3",
+      "license": "MIT",
+      "dest": "silero_vad",
+      "include": ["utils_vad.py", "files/silero_vad.jit"]
+    }
+  ],
+  "convert": {
+    "enabled": true,
+    "dir_name": "OpenVoice-ov-int8",
+    "required_files": [
+      "openvoice_en_tts.xml",
+      "openvoice_en_tts.bin",
+      "openvoice_zh_tts.xml",
+      "openvoice_zh_tts.bin",
+      "openvoice_tone_conversion.xml",
+      "openvoice_tone_conversion.bin"
+    ],
+    "estimated_seconds": 180
+  },
+  "progress": {
+    "download_share": 60,
+    "infer_step_name": "Clone voice"
+  },
+  "params": [
+    {
+      "name": "text",
+      "flag": "--text",
+      "kind": "text",
+      "help": "要朗读的文字内容, 用参考音频的音色朗读; 与 `--source-audio` 二选一",
+      "placeholder": "<text>"
+    },
+    {
+      "name": "source_audio",
+      "flag": "--source-audio",
+      "kind": "input_file",
+      "exts": [".wav", ".mp3", ".flac", ".ogg"],
+      "help": "待转换音色的语音文件, 只做音色转换, 内容和语速保持不变; 需要至少约 5 秒的清晰人声(OpenVoice 的限制), 太短会返回 INVALID_ARGS"
+    },
+    {
+      "name": "reference_audio",
+      "flag": "--reference-audio",
+      "kind": "input_file",
+      "exts": [".wav", ".mp3", ".flac", ".ogg"],
+      "required": true,
+      "help": "参考音频, 提供要克隆的音色; 需要至少约 5 秒的清晰人声(太短会返回 INVALID_ARGS), 建议 10 秒以上、安静、单人说话"
+    },
+    {
+      "name": "language",
+      "flag": "--language",
+      "kind": "string",
+      "choices": ["en", "zh"],
+      "default": "zh",
+      "choice_help": { "en": "英文", "zh": "中文" },
+      "help": "朗读文字的语言, 默认中文; 文字是英文时要指定 `--language en`, 只在使用 `--text` 时有效"
+    },
+    {
+      "name": "style",
+      "flag": "--style",
+      "kind": "string",
+      "choices": ["default", "friendly", "cheerful", "excited", "sad", "angry", "terrified", "shouting", "whispering"],
+      "default": "default",
+      "help": "说话风格, 只在 `--language en` 时可用非 default 的值; 中文只支持 default"
+    },
+    {
+      "name": "speed",
+      "flag": "--speed",
+      "kind": "float",
+      "min": 0.5,
+      "max": 2.0,
+      "default": 1.0,
+      "help": "朗读语速倍率, 只在使用 `--text` 时有效"
+    },
+    {
+      "name": "tau",
+      "flag": "--tau",
+      "kind": "float",
+      "min": 0.01,
+      "max": 2.0,
+      "default": 0.3,
+      "help": "音色转换强度参数, 越大越接近参考音色但稳定性越差"
+    },
+    {
+      "name": "device",
+      "flag": "--device",
+      "kind": "device",
+      "choices": ["cpu", "gpu"],
+      "default": "cpu",
+      "choice_help": { "cpu": "CPU", "gpu": "Intel 集成或独立显卡" },
+      "help": "推理设备(不支持 NPU)"
+    }
+  ],
+  "exactly_one_of": [["text", "source_audio"]],
+  "output": {
+    "kind": "file",
+    "ext": ".wav",
+    "dir": "Music",
+    "prefix": "openvoice",
+    "result_key": "audio_path"
+  },
+  "result_fields": [
+    { "key": "mode", "desc": "`text`(朗读文字)或 `convert`(转换语音)" },
+    { "key": "language", "desc": "朗读语言, 仅 `text` 模式" },
+    { "key": "style", "desc": "说话风格, 仅 `text` 模式" },
+    { "key": "sample_rate", "desc": "输出采样率" },
+    { "key": "duration_s", "desc": "输出时长(秒)" }
+  ],
+  "status": {
+    "run_success_label": "Voice cloned",
+    "run_result_hint": "Tell the user result.audio_path"
+  },
+  "non_aipc": "cloud",
+  "deviations": [
+    "关闭 OpenVoice 默认的音频水印: 随包的 `openvoice/api.py` 把 `enable_watermark` 的默认值从 True 改成 False(原代码无法通过参数关闭它, 传入该参数会报错), 输出音频不加水印, 也就不需要从 HuggingFace 下载 wavmark 水印模型。按本仓库的约定, 只有生成图片和视频的技能才加水印。",
+    "不使用 whisper-timestamped 加载 Silero VAD(它在首次运行时需要访问 github.com, 并要在 Windows 上创建符号链接), 改为直接调用随包携带的 Silero VAD v3.0(`silero_vad.jit`), 切分参数与 whisper-timestamped 一致(最短语音 0.1 秒、最短静音 1 秒、两侧各扩 0.5 秒)。因此不安装 whisper-timestamped、openai-whisper、faster-whisper(后者只在笔记本不用 VAD 的路径中使用, 且写死了 CUDA)。",
+    "参考音频和待转换语音先用 librosa 转成 16 kHz 单声道 wav 再交给 OpenVoice, 因此 wav/mp3/flac/ogg 不需要安装 ffmpeg。",
+    "`unidecode` 换成许可证更宽松的 `anyascii`, 与来源笔记本一致。",
+    "语言由 `--language` 指定(缺省中文), 不使用笔记本演示里的 `langid` 自动检测; 笔记本的 Gradio 演示和录音控件不属于本技能。",
+    "转换出的 OpenVINO 模型与笔记本一样用 `nncf.compress_weights` 的默认设置压缩权重, 保存在 `%USERPROFILE%\\.openvino\\models\\OpenVoice-ov-int8\\`。"
+  ]
+}

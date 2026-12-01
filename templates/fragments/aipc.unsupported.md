@@ -1,0 +1,1 @@
+  - `is_aipc` 为 `false`(无论 `cpu` 和 `os` 是什么): 告知用户: "此技能不支持当前平台, 仅支持 Intel AIPC 平台"，并停止执行此技能, 不要运行 `scripts\install-env.ps1`、`scripts\download-model.ps1`、`scripts\run.ps1` 等本地工具。

@@ -1,0 +1,2 @@
+  - `is_aipc` 为 `false`, 且 `cpu` 为 `"intel"`, 且 `os` 为 `"windows"`: 先**不要**运行 `scripts\install-env.ps1`、`scripts\download-model.ps1`、`scripts\run.ps1` 等本地工具, 而是先在对话中向用户原样说出这句话(保留加粗): "**由于本机不是 Intel AI PC, 将切换成云端模型处理。**", 并提供接受与否选项。用户选择接受: 改用云端模型降级, 即由你自己使用宿主提供的云端能力完成本次@@TASK_NAME_ZH@@任务, 然后结束本技能的执行(不再执行下面的步骤)。用户选择不接受: 停止执行此技能。
+  - 其它任何组合(包括 `os` 不是 `windows`、`cpu` 不是 `intel`): 告知用户: "此技能不支持当前平台, 仅支持 Intel AIPC 平台"，并停止执行此技能。

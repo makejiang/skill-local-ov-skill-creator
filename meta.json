@@ -1,0 +1,17 @@
+{
+  "author": "Intel",
+  "description": "|",
+  "detail_describe": "读懂一个 OpenVINO notebook\n按仓库的工具契约生成一个开箱即用的 local-xxx skill 发布包\n包含 Intel AIPC 检查、免责声明、环境安装、模型下载与转换、运行并给出结果",
+  "display_description": "把 OpenVINO notebook 做成可直接发布的本地 AI skill",
+  "display_name": "OpenVINO Skill 创建器",
+  "name": "local-ov-skill-creator",
+  "scope": [
+    "main"
+  ],
+  "type": "英特尔用户专区",
+  "use_cases": [
+    "把这个 OpenVINO notebook 做成一个 skill: https://github.com/openvinotoolkit/openvino_notebooks/tree/latest/notebooks/openvoice",
+    "Turn this OpenVINO notebook into a local skill like local-asr."
+  ],
+  "version": "1.0.1"
+}
