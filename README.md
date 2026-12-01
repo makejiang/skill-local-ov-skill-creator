@@ -12,13 +12,13 @@
 
 v1 范围: 单进程、Python venv、一次请求出一个结果的 notebook。不支持持续会话、纯原生程序、常驻服务。
 
-## 安装创建器
+## 安装SKILL
 
 对 agent 说:
 
 >安装 skill: https://github.com/makejiang/skill-local-ov-skill-creator
 
-**agent 应该做的事情**:
+**AI Agent 应该做的事情**:
 1. 下载 https://github.com/makejiang/skill-local-ov-skill-creator/archive/refs/heads/main.zip
 2. 把 main.zip 安装/注册到当前智能体(agent)的技能(skill)中。
 
